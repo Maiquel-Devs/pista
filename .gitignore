@@ -1,0 +1,20 @@
+# Segredos
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Django
+staticfiles/
+media/
+*.log
+
+# IDEs
+.idea/
+.vscode/
+*.swp
