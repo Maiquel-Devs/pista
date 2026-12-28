@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Entrar{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-sm-9 col-md-6 col-lg-5">
+    {% if demo_enabled %}
+      <div class="alert alert-warning">Este é um ambiente de demonstração, com dados fictícios.</div>
+    {% endif %}
+    <div class="card">
+      <div class="card-body">
+        <h1 class="h4 mb-3">Entrar</h1>
+        <form method="post">
+          {% csrf_token %}
+          {% include "accounts/_form_fields.html" %}
+          <input type="hidden" name="next" value="{{ next }}">
+          <button type="submit" class="btn btn-primary w-100">Entrar</button>
+        </form>
+      </div>
+    </div>
+    {% if demo_enabled %}
+      <div class="card mt-3">
+        <div class="card-body">
+          <h2 class="h6">Contas de demonstração</h2>
+          <ul class="mb-2">
+            {% for username, role in demo_accounts %}
+              <li><code>{{ username }}</code>: {{ role }}</li>
+            {% endfor %}
+          </ul>
+          {% if demo_password %}<p class="mb-0">Senha: <code>{{ demo_password }}</code></p>{% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

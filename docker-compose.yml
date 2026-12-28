@@ -26,6 +26,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pista_dev_password}
       POSTGRES_HOST: db
       POSTGRES_PORT: 5432
+      PISTA_DEMO_ENABLED: ${PISTA_DEMO_ENABLED:-False}
+      PISTA_DEMO_PASSWORD: ${PISTA_DEMO_PASSWORD:-}
     depends_on:
       db:
         condition: service_healthy

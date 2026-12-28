@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Novo usuário{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <h1 class="h4 mb-3">Novo usuário</h1>
+    <p>A senha abaixo é inicial: a pessoa terá que trocá-la no primeiro acesso.</p>
+    <form method="post">
+      {% csrf_token %}
+      {% include "accounts/_form_fields.html" %}
+      <button type="submit" class="btn btn-primary">Criar usuário</button>
+      <a class="btn btn-link" href="{% url 'user_list' %}">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
