@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Desativar usuário{% endblock %}
+{% block content %}
+<h1 class="h4">Desativar {{ target.username }}?</h1>
+<p>A pessoa não conseguirá mais entrar. Os registros são mantidos.</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-danger">Desativar</button>
+  <a class="btn btn-link" href="{% url 'user_list' %}">Cancelar</a>
+</form>
+{% endblock %}
